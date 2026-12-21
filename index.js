@@ -1,4 +1,8 @@
-'use strict';
+const http = require('http');
+http.createServer((req, res) => {
+  res.writeHead(200, { 'Content-Type': 'text/plain' });
+  res.end('Bot en ligne !');
+}).listen(process.env.PORT || 3000);'use strict';
 const { Client, GatewayIntentBits, PermissionsBitField } = require('discord.js');
 const client = new Client({ intents: [GatewayIntentBits.Guilds, GatewayIntentBits.GuildMessages, GatewayIntentBits.MessageContent, GatewayIntentBits.GuildMembers] });
 const connected = new Map();
