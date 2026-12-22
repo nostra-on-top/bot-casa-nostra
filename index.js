@@ -112,6 +112,13 @@ if(cmd==='!me'){
     await message.channel.permissionOverwrites.edit(message.guild.roles.everyone, { SendMessages:true });
     return message.channel.send('🔓 Salon rouvert.');
   }
-  if(cmd==='!ping') return message.reply('Pong ! 🏓');
+  if(cmd==='!reset' && args[1]==='all'){
+if(!isCheckChan) return message.reply('❌ Fais ça dans le salon check.');
+if(!isHaute) return message.reply('❌ Que la Haute Direction peut reset.');
+totals.clear();
+connected.clear();
+return message.channel.send('⚠️ **RESET FAIT** - Toutes les connexions sont remises à 0.');
+}
+if(cmd==='!ping') return message.reply('Pong ! 🏓');
 });
 client.login(process.env.DISCORD_TOKEN);
