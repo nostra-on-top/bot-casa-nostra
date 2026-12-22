@@ -6,7 +6,7 @@ http.createServer((req, res) => {
 const { Client, GatewayIntentBits, PermissionsBitField } = require('discord.js');
 const client = new Client({ intents: [GatewayIntentBits.Guilds, GatewayIntentBits.GuildMessages, GatewayIntentBits.MessageContent, GatewayIntentBits.GuildMembers] });
 const connected = new Map();
-const totals = new Map();
+const logs=[];const totals = new Map();
 
 function fmt(ms){
   const s = Math.floor(ms/1000);
@@ -38,7 +38,14 @@ client.on('messageCreate', async (message)=>{
   const isCheckChan = chName.includes('check');
   const isGestion = hasRole(message.member, 'gestion');
   const isHaute = hasRole(message.member, 'haute', 'direction') || message.member.permissions.has(PermissionsBitField.Flags.Administrator);
-
+logs.push(`${new Date().toLocaleTimeString('fr-FR')} - ${message.author.tag} : ${message.content}`);
+if(logs.length>100) logs.shift();
+if(cmd==='!logs'){
+if(!isCheckChan) return message.reply('❌ Fais ça dans le salon check.');
+if(!isHaute) return message.reply('❌ Que la Haute Direction peut voir les logs.');
+if(!logs.length) return message.reply('Aucun log pour l’instant.');
+return message.channel.send('📋 **LOGS - 20 dernières actions :**\n'+logs.slice(-20).join('\n'));
+}
   if(cmd==='!help') return message.reply('**Commandes :**\n!c - prendre une connexion\n!d - déconnexion\n!online - qui est co + depuis combien de temps\n!view - classement\n!me - tes co en MP\n!co @ / !deco @ - Gestion Connexion uniquement\n!add 1 @ / !remove 1 @ - Gestion uniquement, salon check\n!clock / !unclock - Haute Direction uniquement');
 
   if(cmd==='!c'){
