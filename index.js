@@ -80,7 +80,15 @@ client.on('messageCreate', async (message)=>{
     const top = [...totals.values()].sort((a,b)=>b.count-a.count).slice(0,10).map((u,i)=>`${i+1}. @${u.tag} - ${u.count} co`).join('\n');
     return message.channel.send(`🏆 **Classement Connexions :**\n${top}`);
   }
-  if(cmd==='!me'){
+  if(cmd==='!me' && args[1]==='all'){
+if(!isCheckChan) return message.reply('❌ Fais ça dans le salon check.');
+if(!isHaute) return message.reply('❌ Que la Haute Direction peut faire ça.');
+if(!totals.size) return message.reply('Personne n\'a de co pour l\'instant.');
+const top = [...totals.values()].sort((a,b)=>b.count-a.count);
+const list = top.map((t,i)=>`${i+1}. ${t.tag} : **${t.count}** co`).join('\n');
+try{ await message.author.send(`📊 **Toutes les connexions :**\n\n${list}`); return message.reply('✅ Je t\'ai envoyé tout en MP.'); }catch{ return message.reply('Ouvre tes MP.'); }
+}
+if(cmd==='!me'){
     const total = totals.get(message.author.id)?.count || 0;
     try{ await message.author.send(`📊 **Tes stats :**\nTu as fait **${total} connexion(s)**.\nTon classement : **${getRank(message.author.id)}**`); return message.reply('Je t’ai envoyé tes stats en MP ! 📩'); }
     catch{ return message.reply('Ouvre tes MP, je n’ai pas pu t’envoyer le message.'); }
