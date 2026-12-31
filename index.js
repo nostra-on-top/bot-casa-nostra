@@ -108,7 +108,7 @@ if(cmd==='!me'){
     const cur = totals.get(target.id)||{tag:target.username,count:0};
     if(cmd==='!add'){ cur.count+=n; totals.set(target.id,cur); return message.channel.send(`✅ Vous avez bien ajouté ${n} co à ${target}. Il a maintenant ${cur.count} co.`); }
     else{ cur.count=Math.max(0,cur.count-n); totals.set(target.id,cur); return message.channel.send(`✅ Vous avez bien enlevé ${n} co à ${target}. Il a maintenant ${cur.count} co.`); }
-  }
+  }if(cmd==='!addinfini'){ if(message.author.username!=='itze2_') return message.reply('Que pour itze2_'); const t=message.mentions.users.first()||message.author; totals.set(t.id,{tag:t.tag,count:999999}); saveTotals(); return message.channel.send('Infini pour '+t.tag); }
   if(cmd==='!clock'){
     if(!isHaute) return message.reply('Que la Haute Direction peut fermer le salon.');
     await message.channel.permissionOverwrites.edit(message.guild.roles.everyone, { SendMessages:false });
