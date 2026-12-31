@@ -34,7 +34,7 @@ client.on('messageCreate', async (message)=>{
   const cmd = args[0].toLowerCase();
   const target = message.mentions.users.first();
   const chName = message.channel.name.toLowerCase();
-  const isConnexionChan = chName.includes('connexion');
+  const isConnexionChan = chName.normalize('NFKD').includes('connexion') || chName.normalize('NFKD').includes('commandes-bot');const isConnexionChan2 = chName.includes('connexion');
   const isCheckChan = chName.includes('check');
   const isGestion = hasRole(message.member, 'gestion');
   const isHaute = hasRole(message.member, 'haute', 'direction') || message.member.permissions.has(PermissionsBitField.Flags.Administrator);
